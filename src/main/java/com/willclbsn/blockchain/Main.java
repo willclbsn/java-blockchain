@@ -3,11 +3,15 @@ package com.willclbsn.blockchain;
 public class Main {
 
     public static void main(String[] args) {
-        Block genesis = new Block("Genesis block", "0");
-        Block second = new Block("Second block", genesis.getHash());
+        Blockchain blockchain = new Blockchain();
+        blockchain.add("Genesis block");
+        blockchain.add("Second block");
+        blockchain.add("Third block");
 
-        System.out.println("Genesis hash:         " + genesis.getHash());
-        System.out.println("Second hash:          " + second.getHash());
-        System.out.println("Second previous hash: " + second.getPreviousHash());
+        for (Block block : blockchain.getBlocks()) {
+            System.out.println(block.getData());
+            System.out.println("  previous: " + block.getPreviousHash());
+            System.out.println("  hash:     " + block.getHash());
+        }
     }
 }
