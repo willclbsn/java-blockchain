@@ -24,6 +24,10 @@ public class Block {
         return data;
     }
 
+    public void setData(String data) {
+        this.data = data;
+    }
+
     public String getPreviousHash() {
         return previousHash;
     }

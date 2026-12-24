@@ -13,5 +13,10 @@ public class Main {
             System.out.println("  previous: " + block.getPreviousHash());
             System.out.println("  hash:     " + block.getHash());
         }
+
+        System.out.println("Valid: " + blockchain.isValid());
+
+        blockchain.getBlocks().get(1).setData("Fake data");
+        System.out.println("Valid after tampering: " + blockchain.isValid());
     }
 }
