@@ -7,6 +7,7 @@ public class Block {
     private String data;
     private String previousHash;
     private Instant createdAt;
+    private int nonce;
     private String hash;
 
     public Block(String data, String previousHash) {
@@ -17,7 +18,18 @@ public class Block {
     }
 
     public String calculateHash() {
-        return Sha256.hash(data + previousHash + createdAt);
+        return Sha256.hash(data + previousHash + createdAt + nonce);
+    }
+
+    public void mine(int difficulty) {
+        while (!isMined(difficulty)) {
+            nonce++;
+            hash = calculateHash();
+        }
+    }
+
+    public boolean isMined(int difficulty) {
+        return hash.startsWith("0".repeat(difficulty));
     }
 
     public String getData() {
@@ -30,6 +42,10 @@ public class Block {
 
     public String getPreviousHash() {
         return previousHash;
+    }
+
+    public int getNonce() {
+        return nonce;
     }
 
     public String getHash() {
